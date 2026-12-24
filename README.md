@@ -1,48 +1,72 @@
 # Angular API Contract Analyzer
 
 > **Status:**
-> - **Architecture:** Approved for proof-of-concept planning.
-> - **Dependency Selection:** Provisional, pending installation and runtime tests.
-> - **Implementation:** `Not Started` — no code or dependencies have been installed.
+> - **Package Version:** `0.1.0` (prepared for release; Node.js 24/26 CI pending).
+> - **Verification:** `typecheck`, `build`, `59/59` Vitest tests, and `npm audit` (`0` vulnerabilities) passed on Node.js `v22.22.3`.
+> - **Angular Demo (`apps/demo`):** `Implemented & Verified` (Angular 21.2 + TypeScript 5.9.3).
 
-A reusable, CLI-first Node.js + TypeScript tool that statically analyzes Angular application source code and compares frontend `HttpClient` API usage against backend OpenAPI specifications (3.0, 3.1, and 3.2).
+A reusable, CLI-first Node.js + TypeScript tool that statically analyzes Angular application source code (`HttpClient` calls) and compares frontend API usage against backend OpenAPI specifications (3.0, 3.1, and 3.2).
 
-## Why This Tool Exists
+## Requirements
 
-Frontend teams using Angular often discover API contract drift too late—missing endpoints, HTTP method mismatches, or undocumented calls lurking in services. Existing tools solve adjacent problems:
-- **Orval / `ng-openapi-gen` / `ng-openapi`** generate clients from OpenAPI specs, but do not audit existing hand-written Angular `HttpClient` codebases.
-- **Pact** requires consumer-driven contract tests and broker coordination.
-- **Schemathesis** fuzzes running servers against OpenAPI specs.
-- **oasdiff** compares two OpenAPI specs against each other.
+- **Node.js:** `>=22.12.0` (**Node.js 24 Active LTS** recommended for new installations; verified locally on Node.js `v22.22.3` / npm `10.9.8`)
+- **Angular:** Verified on isolated Angular 17, 18, 19, 20, and 21 workspaces (`TS 5.4.5`–`5.9.3`)
+- **OpenAPI:** 3.0, 3.1, and 3.2 (JSON and YAML)
 
-**Angular API Contract Analyzer** bridges the gap between **existing Angular source code** and **backend OpenAPI contracts** without requiring a runtime Angular library, cloud service, or test broker.
+## Installation (Local Workspace)
 
-## Planned Capabilities
+```bash
+npm install
+npm run build
+```
 
-- **Zero-Intrusion AST Analysis:** Uses the target workspace's TypeScript Compiler API to detect `HttpClient` calls (`get`, `post`, `put`, `patch`, `delete`, `request`) and wrapper services.
-- **Environment & Template Resolution:** Resolves `environment.*` base URLs, static strings, and template literal paths while explicitly flagging dynamic expressions that cannot be resolved statically.
-- **OpenAPI 3.0 / 3.1 / 3.2 Support:** Loads JSON/YAML specs, validates structure, safely resolves `$ref` pointers, and extracts normalized operations.
-- **Explainable Matching Engine:** Matches frontend calls to OpenAPI operations by HTTP method, exact path, parameterized path, base URL prefix, trailing slash normalization, and query parameters.
-- **JSON & HTML Reports:** Outputs machine-readable JSON for automation and a self-contained HTML report for developers.
-- **CI Quality Gates:** Configurable thresholds for undocumented endpoints, missing operations, invalid specs, and unresolved dynamic calls.
+## Quick Start
 
-## Compatibility Targets
+```bash
+# 1. Validate an OpenAPI specification
+node packages/analyzer/dist/cli/index.js validate -s fixtures/openapi/realistic-api.yaml
 
-- **Angular:** 17–22 compatibility testing targets (subject to actual verification; Angular 21 is the primary demo target)
-- **Node.js:** 20+ technical compatibility target (**Note:** Node.js 20 is end-of-life; an actively supported Node.js LTS release such as 22.x or 24.x is recommended for production)
-- **OpenAPI:** 3.0, 3.1, and 3.2
-- **CLI:** `angular-api-contract-analyzer` (short alias: `aaca`)
+# 2. Analyze an Angular workspace against an OpenAPI spec (console summary)
+node packages/analyzer/dist/cli/index.js analyze -p fixtures/angular-projects/realistic-app -s fixtures/openapi/realistic-api.yaml
+
+# 3. Generate JSON & HTML reports
+node packages/analyzer/dist/cli/index.js analyze -p fixtures/angular-projects/realistic-app -s fixtures/openapi/realistic-api.yaml -f all -o ./reports --allowed-root .
+```
+
+*(When installed as a package binary, use `angular-api-contract-analyzer` or `aaca`.)*
+
+## Commands
+
+| Command | Purpose | Key Options |
+| :--- | :--- | :--- |
+| `analyze` | Extract `HttpClient` calls, match OpenAPI operations, evaluate CI gates, and output reports | `-p, --project <dir>`, `-s, --spec <file>`, `-f, --format <console\|json\|html\|all>`, `-o, --out-dir <dir>`, `--strict`, `--max-undocumented <n>`, `--max-method-mismatches <n>`, `--unresolved-policy <ignore\|warn\|fail>`, `--overwrite`, `--allowed-root <dir>` |
+| `validate` | Validate an OpenAPI 3.0 / 3.1 / 3.2 JSON or YAML specification | `-s, --spec <file>`, `-f, --format <console\|json>`, `--allowed-root <dir>` |
+| `report` | Regenerate console, JSON, or HTML reports from an existing JSON report artifact | `-i, --input <file>`, `-f, --format <console\|json\|html\|all>`, `-o, --out-dir <dir>`, `--overwrite`, `--allowed-root <dir>` |
+
+## Exit Codes
+
+| Code | Meaning |
+| :--- | :--- |
+| `0` | Success; no configured quality-gate violations |
+| `1` | Analysis completed, but configured quality-gate violations exist |
+| `2` | Invalid arguments, invalid configuration, invalid OpenAPI spec, security error, or TypeScript resolution failure |
+
+## Security & Privacy Limitations
+
+- **Zero Code Execution & Zero Network:** Target Angular files are parsed via the TypeScript Compiler API only; external OpenAPI `$ref` loading is disabled and blocked.
+- **Safe Defaults:** Raw URL expressions and query strings are omitted (`null`) from reports by default; `environment.*` values are never emitted in diagnostics; output writes are confined to `--allowed-root` and refuse to overwrite existing files without `--overwrite`.
+- **Static Scope:** Endpoint path and HTTP method matching does **not** validate request/response payloads, headers, or runtime authorization.
 
 ## Documentation
 
+- [Angular 21 Demo Application](apps/demo/README.md)
+- [CLI Usage Guide](docs/cli-usage.md)
 - [Project Memory](PROJECT_MEMORY.md)
 - [Progress Tracker](docs/progress.md)
-- [Requirements & Acceptance Criteria](docs/requirements/requirements-and-acceptance-criteria.md)
-- [Library & Competitor Comparison](docs/research/library-comparison.md)
-- [Architecture Overview](docs/architecture/overview.md)
-- [ADR-001: CLI-First Architecture](docs/decisions/001-cli-first-architecture.md)
+- [Security Model](docs/security/security-model.md) & [Security Test Matrix](docs/security/security-test-matrix.md)
 - [Compatibility Matrix & Test Strategy](docs/testing/compatibility-matrix.md)
+- [Architecture Overview](docs/architecture/overview.md)
 
 ## License
 
-MIT (Planned)
+MIT

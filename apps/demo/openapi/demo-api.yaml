@@ -1,0 +1,88 @@
+openapi: 3.1.0
+info:
+  title: Angular Demo Backend API
+  version: 1.0.0
+  description: Sample OpenAPI specification for the Angular 21 API Contract Analyzer demo.
+servers:
+  - url: https://api.demo.local/v1
+paths:
+  /api/users:
+    get:
+      operationId: listUsers
+      responses:
+        '200':
+          description: List of users
+    post:
+      operationId: createUser
+      responses:
+        '201':
+          description: User created
+  /api/users/{id}:
+    get:
+      operationId: getUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Single user
+    put:
+      operationId: replaceUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: User replaced
+    patch:
+      operationId: updateUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: User updated
+    delete:
+      operationId: deleteUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: User deleted
+  /profile:
+    get:
+      operationId: getCurrentProfile
+      responses:
+        '200':
+          description: Current user profile
+  /api/orders/{orderId}:
+    get:
+      operationId: getOrder
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Order details
+  /api/health:
+    get:
+      operationId: healthCheck
+      responses:
+        '200':
+          description: Service healthy

@@ -1,7 +1,29 @@
 {
   "name": "angular-api-contract-analyzer",
-  "version": "0.1.0-poc",
+  "version": "0.1.0",
   "description": "Static AST analyzer comparing Angular HttpClient usage against OpenAPI 3.0-3.2 specifications.",
+  "keywords": [
+    "angular",
+    "openapi",
+    "openapi-3.0",
+    "openapi-3.1",
+    "openapi-3.2",
+    "api-contract",
+    "httpclient",
+    "static-analysis",
+    "ast",
+    "cli",
+    "typescript"
+  ],
+  "author": "vandanarenuse <vandana.renuse@bluebenz.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vandanarenuse/angular-api-contract-analyzer.git"
+  },
+  "homepage": "https://github.com/vandanarenuse/angular-api-contract-analyzer#readme",
+  "bugs": {
+    "url": "https://github.com/vandanarenuse/angular-api-contract-analyzer/issues"
+  },
   "type": "module",
   "license": "MIT",
   "engines": {
@@ -10,8 +32,8 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "angular-api-contract-analyzer": "./dist/index.js",
-    "aaca": "./dist/index.js"
+    "angular-api-contract-analyzer": "./dist/cli/index.js",
+    "aaca": "./dist/cli/index.js"
   },
   "files": [
     "dist",

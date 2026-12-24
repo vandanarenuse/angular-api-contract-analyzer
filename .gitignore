@@ -10,6 +10,7 @@ fixtures/**/node_modules/
 
 # Build & TypeScript
 dist/
+.angular/
 *.tsbuildinfo
 
 # Test & Coverage

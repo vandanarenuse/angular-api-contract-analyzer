@@ -68,8 +68,9 @@ The tool helps Angular teams answer:
 
 - **Architecture:** Approved for proof-of-concept planning.
 - **Dependency Selection:** Migrated to `@scalar/openapi-parser@0.29.38`, `vitest@5.1.2`, `commander@14.0.3`, `typescript@5.8.3`, `@types/node@^22.0.0` (`engines.node: >=22.12.0`, `npm audit` & `npm audit --omit=dev`: **0 vulnerabilities**).
-- **Phase 4A Security & Verification:** `Verified` on Node.js `v22.22.3` / npm `10.9.8` (`typecheck`, `build`, `47/47` tests). Node.js `24.x` and `26.x` are not installed locally (`Not Started` — unverified until tested).
-- **CLI Proposal:** Documented in [cli-proposal.md](docs/architecture/cli-proposal.md) — implementation pending review.
+- **Phase 5 CLI & Reporters:** `Verified` (`analyze`, `validate`, `report` commands, deterministic JSON + self-contained HTML reporters, CI quality gates, exit codes `0`/`1`/`2`, `55/55` tests passed on Node.js `v22.22.3`).
+- **Phase 6 & 6A Angular 21 Demo (`apps/demo`):** `Verified` (`ng build` passed, `aaca analyze` extracted 11 calls with `80%` mapping coverage, `npm audit --omit=dev`: **0 vulnerabilities**; 18 dev-only advisories in Angular 21.2.34 CLI/build tooling require Angular 22 major upgrade and are isolated from `packages/analyzer`).
+- **Release `0.1.0` Preparation:** `packages/analyzer` bumped to `0.1.0`, npm metadata & `packages/analyzer/README.md` finalized, `.github/workflows/ci.yml` configured for Node.js `22`/`24`/`26` (Node.js 24/26 CI runs pending).
 
 ### PoC Findings & Technical Limitations Observed
 - **OpenAPI 3.2 (`@scalar/openapi-parser@0.24.1`):** Validating `fixtures/openapi/openapi-32.yaml` (`openapi: 3.2.0`, `query` method, `in: querystring` with `schema`) returned `valid: false` (`"if must match \"else\" schema"`, `"must have required property 'content'"`). The adapter reports these validation errors honestly rather than treating unsupported/invalid 3.2 constructs as valid.

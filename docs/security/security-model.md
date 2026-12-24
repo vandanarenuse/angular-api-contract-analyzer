@@ -28,5 +28,7 @@
 ## 4. Known Limitations & Developer Responsibilities
 - **Time-of-Check to Time-of-Use (TOCTOU):** `realpathSync()` validation and subsequent `readFileSync()` / `writeFileSync()` calls are separate filesystem operations; a local attacker with write access to the workspace during analysis could theoretically swap a path between check and use.
 - **Static Redaction Heuristic:** When `includeRawExpressions` or `includeQueryStrings` is explicitly enabled, `redactSecrets()` uses pattern matching; non-standard credential names could still appear if embedded in URL literals.
-- **Dependency Security (`npm audit` & `npm audit --omit=dev`):** After migrating to `engines.node: >=22.12.0`, `@scalar/openapi-parser@0.29.38`, and `vitest@5.1.2`, both `npm audit` and `npm audit --omit=dev` report **0 vulnerabilities**.
+- **Dependency Security (`npm audit` & `npm audit --omit=dev`):**
+  - **Analyzer package (`packages/analyzer`):** Both `npm audit` and `npm audit --omit=dev` report **0 vulnerabilities**.
+  - **Demo application (`apps/demo`):** Production runtime dependencies (`npm audit --omit=dev`) report **0 vulnerabilities**. `npm audit` reports 18 dev-only advisories (13 moderate, 5 high) in `@angular/cli@21.2.34` and `@angular/build@21.2.34` transitive build tooling, which cannot be resolved without a breaking major upgrade to Angular 22.
 - **Developer Responsibility:** Review generated JSON/HTML reports before sharing externally, run on an actively supported Node.js LTS (`>=22.12.0`), and keep `allowedRoot` scoped to the project directory.

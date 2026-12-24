@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  analyzer:
+    name: Analyzer (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22', '24', '26']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Install Angular fixture workspaces
+        run: |
+          for dir in fixtures/angular-projects/ng17 fixtures/angular-projects/ng18 fixtures/angular-projects/ng19 fixtures/angular-projects/ng20 fixtures/angular-projects/ng21 fixtures/angular-projects/realistic-app; do
+            npm install --prefix "$dir" --no-audit --no-fund --no-package-lock
+          done
+      - run: npm test
+      - run: npm audit
+      - run: npm audit --omit=dev
+
+  demo:
+    name: Angular 21 Demo (Node 22)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/demo/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Pack analyzer and install in demo
+        working-directory: apps/demo
+        run: |
+          TGZ=$(npm pack ../../packages/analyzer --silent)
+          npm ci --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund "./$TGZ"
+          rm -f "./$TGZ"
+      - name: Run contract analysis and Angular 21 build
+        working-directory: apps/demo
+        run: |
+          npm run analyze:contract
+          npm run build
+          npm audit --omit=dev
