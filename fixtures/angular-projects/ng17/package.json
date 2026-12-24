@@ -1,0 +1,13 @@
+{
+  "name": "fixture-ng17",
+  "private": true,
+  "dependencies": {
+    "@angular/common": "^17.3.0",
+    "@angular/core": "^17.3.0",
+    "angular-api-contract-analyzer-workspace": "file:../../..",
+    "rxjs": "^7.8.0"
+  },
+  "devDependencies": {
+    "typescript": "5.4.5"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Invalid Spec Missing Version"
+  },
+  "paths": {
+    "/broken": {
+      "get": {}
+    }
+  }
+}

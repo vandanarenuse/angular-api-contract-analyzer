@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+fixtures/**/node_modules/
+
+# Secrets & Environment
+.env
+.env.*
+*.pem
+*.key
+
+# Build & TypeScript
+dist/
+*.tsbuildinfo
+
+# Test & Coverage
+coverage/
+.vitest/
+
+# Generated Reports
+reports/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db

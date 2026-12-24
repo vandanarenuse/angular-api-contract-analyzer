@@ -1,0 +1,13 @@
+{
+  "name": "realistic-app-fixture",
+  "private": true,
+  "dependencies": {
+    "@angular/common": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "angular-api-contract-analyzer-workspace": "file:../../..",
+    "rxjs": "^7.8.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

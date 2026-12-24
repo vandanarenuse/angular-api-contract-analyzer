@@ -1,0 +1,15 @@
+{
+  "name": "angular-api-contract-analyzer-workspace",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "npm run build --workspace=packages/analyzer",
+    "typecheck": "npm run typecheck --workspace=packages/analyzer",
+    "test": "npm run test --workspace=packages/analyzer"
+  }
+}

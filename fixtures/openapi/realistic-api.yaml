@@ -1,0 +1,59 @@
+openapi: 3.1.0
+info:
+  title: Realistic Developer API
+  version: 2.0.0
+servers:
+  - url: https://api.myapp.com/v2
+  - url: https://staging-api.myapp.com/v2
+paths:
+  /api/products:
+    get:
+      operationId: listProducts
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Product list
+    post:
+      operationId: createProduct
+      responses:
+        '201':
+          description: Product created
+  /api/products/{productId}:
+    get:
+      operationId: getProduct
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Single product
+    delete:
+      operationId: deleteProduct
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Deleted
+  /categories:
+    get:
+      operationId: listCategories
+      responses:
+        '200':
+          description: Categories
+  /api/health:
+    get:
+      operationId: getHealth
+      responses:
+        '200':
+          description: Healthy

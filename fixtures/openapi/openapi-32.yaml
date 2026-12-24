@@ -1,0 +1,48 @@
+openapi: 3.2.0
+info:
+  title: OpenAPI 3.2 Feature Test
+  version: 1.0.0
+paths:
+  /api/search:
+    get:
+      operationId: searchWithQuerystring
+      parameters:
+        - name: advancedFilters
+          in: querystring
+          required: true
+          content:
+            application/x-www-form-urlencoded:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+      responses:
+        '200':
+          description: Search results
+  /api/items/query:
+    query:
+      operationId: queryItems
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                keyword:
+                  type: string
+      responses:
+        '200':
+          description: Query results
+  /api/standard-query:
+    get:
+      operationId: listWithStandardQuery
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Standard query results

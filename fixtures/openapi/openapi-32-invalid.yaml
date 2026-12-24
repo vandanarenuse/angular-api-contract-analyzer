@@ -1,0 +1,16 @@
+openapi: 3.2.0
+info:
+  title: OpenAPI 3.2 Invalid Querystring Test
+  version: 1.0.0
+paths:
+  /api/search:
+    get:
+      operationId: invalidQuerystringWithSchema
+      parameters:
+        - name: filter
+          in: querystring
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Should fail validation because querystring requires content, not schema
