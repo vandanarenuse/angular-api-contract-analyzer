@@ -67,4 +67,4 @@ npx aaca analyze -p . -s ./openapi.yaml -f all -o ./reports --allowed-root .
 
 ## License
 
-MIT
+MIT © 2026 Bluebenz Digitization

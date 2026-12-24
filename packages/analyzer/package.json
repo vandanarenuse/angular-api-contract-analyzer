@@ -13,7 +13,8 @@
     "static-analysis",
     "ast",
     "cli",
-    "typescript"
+    "typescript",
+    "bluebenz"
   ],
   "author": "vandanarenuse <vandana.renuse@bluebenz.com>",
   "repository": {
@@ -37,7 +38,8 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
